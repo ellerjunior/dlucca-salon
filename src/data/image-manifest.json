@@ -1655,6 +1655,48 @@
       ]
     }
   },
+  "salon-team-2026": {
+    "src": "/images/originals/salon-team-2026.jpg",
+    "width": 1114,
+    "height": 1600,
+    "blurDataURL": "data:image/webp;base64,UklGRvwAAABXRUJQVlA4IPAAAAAQBgCdASoYACMAPxl4s1SspqQjKrgMAZAjCWMAyzGsAY2ND1tuGtNkaGvqJ2sSGUB6owOcdaeZnwAA/uGQs+T/2NKCRbGGsh48UyZn5xbYTzCYTnYgnpI0moWp0tBg4WD8P4IJCzXXkxGPrQ/OYnFue2DUwVdHEE9qFTDQz2AhalLoL+T4SZf9bO9Rzq/65Uik4H5O7dvDhDiQo2WhJDT5HkN84xAqCPUBfkpsZGiTJz7b9AEU7c1OaC3tlk8sJ4jiX624FUOZQgqc5ebsXpz1DmvFCfzA0uPEc2t1RMXka5NJwYMx9YsTSY65WAAAAAA=",
+    "formats": {
+      "avif": [
+        {
+          "src": "/images/generated/salon-team-2026-480.avif",
+          "width": 480,
+          "height": 689
+        },
+        {
+          "src": "/images/generated/salon-team-2026-768.avif",
+          "width": 768,
+          "height": 1103
+        },
+        {
+          "src": "/images/generated/salon-team-2026-1114.avif",
+          "width": 1114,
+          "height": 1600
+        }
+      ],
+      "webp": [
+        {
+          "src": "/images/generated/salon-team-2026-480.webp",
+          "width": 480,
+          "height": 689
+        },
+        {
+          "src": "/images/generated/salon-team-2026-768.webp",
+          "width": 768,
+          "height": 1103
+        },
+        {
+          "src": "/images/generated/salon-team-2026-1114.webp",
+          "width": 1114,
+          "height": 1600
+        }
+      ]
+    }
+  },
   "style-curls-front": {
     "src": "/images/originals/style-curls-front.jpg",
     "width": 2400,
