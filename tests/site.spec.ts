@@ -74,34 +74,42 @@ test("language selector keeps the equivalent page and translated slugs", async (
   await page.goto("/pt/galeria");
   await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("O trabalho");
+  await expect(page.getByRole("link", { name: "Developed By — abre em nova aba", exact: true })).toHaveAttribute("href", "https://developed-by.vercel.app");
 
   await page.goto("/es/galeria");
   await expect(page.locator("html")).toHaveAttribute("lang", "es-US");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("El trabajo");
+  await expect(page.getByRole("link", { name: "Developed By — se abre en una pestaña nueva", exact: true })).toHaveAttribute("href", "https://developed-by.vercel.app");
 });
 
-test("mobile actions leave the footer and signature unobstructed", async ({ page, isMobile }) => {
+test("mobile actions leave the footer and credit unobstructed", async ({ page, isMobile }) => {
   test.skip(!isMobile, "mobile project only");
   await page.goto("/");
   const actions = page.locator(".mobile-action-bar");
   await expect(actions).toHaveAttribute("data-hidden", "false");
   await page.locator("#site-footer").scrollIntoViewIfNeeded();
   await expect(actions).toHaveAttribute("data-hidden", "true");
-  const signature = page.getByRole("link", { name: "Developed by Eller Jr" });
-  await expect(signature).toBeVisible();
-  await expect(signature).toHaveAttribute("href", "https://linktr.ee/EllerBarboza");
+  const credit = page.getByRole("link", { name: "Developed By — opens in a new tab", exact: true });
+  await credit.scrollIntoViewIfNeeded();
+  await expect(credit).toBeInViewport();
+  await expect(credit).toHaveAttribute("href", "https://developed-by.vercel.app");
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await expect(actions).toHaveAttribute("data-hidden", "false");
 });
 
-test("footer credit preserves mobile scale and becomes quieter on desktop", async ({ page, isMobile }) => {
+test("footer credit uses the responsive logo width and a 44px minimum height", async ({ page }) => {
   await page.goto("/");
   const footer = page.locator("#site-footer");
   await footer.scrollIntoViewIfNeeded();
   await expect(page.locator(".footer-newsletter")).toHaveCSS("border-bottom-width", "0px");
-  const width = await page.getByRole("link", { name: "Developed by Eller Jr" }).evaluate((element) => element.getBoundingClientRect().width);
-  if (isMobile) expect(width).toBeGreaterThanOrEqual(183);
-  else expect(width).toBeLessThanOrEqual(199);
+  const credit = page.getByRole("link", { name: "Developed By — opens in a new tab", exact: true });
+  const { width, height, viewportWidth } = await credit.evaluate((element) => {
+    const { width, height } = element.getBoundingClientRect();
+    return { width, height, viewportWidth: window.innerWidth };
+  });
+  expect(width).toBeCloseTo(Math.max(120, Math.min(viewportWidth * 0.1, 150)), 1);
+  expect(height).toBeGreaterThanOrEqual(44);
+  await expect(credit).toHaveCSS("opacity", "1");
 });
 
 test("aesthetics disclosures report expanded state", async ({ page }) => {

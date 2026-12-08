@@ -96,7 +96,7 @@ const en: CommonDictionary = {
   actions: {
     book: "Book", bookAppointment: "Book an appointment", call: "Call", openMenu: "Open menu", closeMenu: "Close menu", home: "D'Lucca home", quickActions: "Quick actions", primaryNavigation: "Primary navigation", mobileNavigation: "Mobile navigation", language: "Language", chooseLanguage: "Choose language", previousImage: "Previous image", nextImage: "Next image", closeGallery: "Close gallery", galleryNavigation: "Gallery navigation", scrollingGallery: "Horizontally scrolling gallery", getDirections: "Get directions", openCherry: "Open Cherry directly",
   },
-  footer: { visit: "Visit", hours: "Hours", availability: "Please call for current availability.", callHouse: "Call the house", contact: "Contact", follow: "Follow", newsTitle: "News from the house.", newsCopy: "Openings, new treatments, and the occasional note from Flaviano.", city: "Chicago, Illinois", credit: "Developed by Eller Jr" },
+  footer: { visit: "Visit", hours: "Hours", availability: "Please call for current availability.", callHouse: "Call the house", contact: "Contact", follow: "Follow", newsTitle: "News from the house.", newsCopy: "Openings, new treatments, and the occasional note from Flaviano.", city: "Chicago, Illinois", credit: "Developed By — opens in a new tab" },
   newsletter: { email: "Email address", signup: "Sign up", sending: "Sending", success: "You’re on the list.", disconnected: "Signup delivery is not connected in this preview." },
   map: { title: "Map showing D'Lucca Hair & Beauty at 904 N California Avenue in Chicago" },
   service: {
@@ -114,7 +114,7 @@ const pt: CommonDictionary = {
   actions: {
     book: "Agendar", bookAppointment: "Agendar um horário", call: "Ligar", openMenu: "Abrir menu", closeMenu: "Fechar menu", home: "Página inicial da D'Lucca", quickActions: "Ações rápidas", primaryNavigation: "Navegação principal", mobileNavigation: "Navegação mobile", language: "Idioma", chooseLanguage: "Escolher idioma", previousImage: "Imagem anterior", nextImage: "Próxima imagem", closeGallery: "Fechar galeria", galleryNavigation: "Navegação da galeria", scrollingGallery: "Galeria com rolagem horizontal", getDirections: "Como chegar", openCherry: "Abrir a Cherry diretamente",
   },
-  footer: { visit: "Visite", hours: "Horários", availability: "Ligue para consultar a disponibilidade atual.", callHouse: "Ligar para a casa", contact: "Contato", follow: "Siga", newsTitle: "Novidades da casa.", newsCopy: "Horários disponíveis, novos tratamentos e recados ocasionais de Flaviano.", city: "Chicago, Illinois", credit: "Desenvolvido por Eller Jr" },
+  footer: { visit: "Visite", hours: "Horários", availability: "Ligue para consultar a disponibilidade atual.", callHouse: "Ligar para a casa", contact: "Contato", follow: "Siga", newsTitle: "Novidades da casa.", newsCopy: "Horários disponíveis, novos tratamentos e recados ocasionais de Flaviano.", city: "Chicago, Illinois", credit: "Developed By — abre em nova aba" },
   newsletter: { email: "Endereço de e-mail", signup: "Inscrever-se", sending: "Enviando", success: "Você está na lista.", disconnected: "O envio da newsletter ainda não está conectado nesta prévia." },
   map: { title: "Mapa mostrando o D'Lucca Hair & Beauty na 904 N California Avenue, em Chicago" },
   service: {
@@ -132,7 +132,7 @@ const es: CommonDictionary = {
   actions: {
     book: "Reservar", bookAppointment: "Reservar una cita", call: "Llamar", openMenu: "Abrir menú", closeMenu: "Cerrar menú", home: "Inicio de D'Lucca", quickActions: "Acciones rápidas", primaryNavigation: "Navegación principal", mobileNavigation: "Navegación móvil", language: "Idioma", chooseLanguage: "Elegir idioma", previousImage: "Imagen anterior", nextImage: "Siguiente imagen", closeGallery: "Cerrar galería", galleryNavigation: "Navegación de la galería", scrollingGallery: "Galería con desplazamiento horizontal", getDirections: "Cómo llegar", openCherry: "Abrir Cherry directamente",
   },
-  footer: { visit: "Visítanos", hours: "Horarios", availability: "Llama para consultar la disponibilidad actual.", callHouse: "Llamar a la casa", contact: "Contacto", follow: "Síguenos", newsTitle: "Noticias de la casa.", newsCopy: "Citas disponibles, nuevos tratamientos y alguna nota ocasional de Flaviano.", city: "Chicago, Illinois", credit: "Desarrollado por Eller Jr" },
+  footer: { visit: "Visítanos", hours: "Horarios", availability: "Llama para consultar la disponibilidad actual.", callHouse: "Llamar a la casa", contact: "Contacto", follow: "Síguenos", newsTitle: "Noticias de la casa.", newsCopy: "Citas disponibles, nuevos tratamientos y alguna nota ocasional de Flaviano.", city: "Chicago, Illinois", credit: "Developed By — se abre en una pestaña nueva" },
   newsletter: { email: "Correo electrónico", signup: "Suscribirme", sending: "Enviando", success: "Ya estás en la lista.", disconnected: "El envío del boletín aún no está conectado en esta vista previa." },
   map: { title: "Mapa de D'Lucca Hair & Beauty en 904 N California Avenue, Chicago" },
   service: {

@@ -1033,37 +1033,92 @@ img {
   color: var(--color-taupe);
 }
 
-.footer-signature {
+.footer-credit {
   display: grid;
   place-items: center;
   padding-block: clamp(2.5rem, 5vw, 4rem) 0.5rem;
 }
 
-.footer-signature a {
+/* Crédito Developed By no rodapé de fundo escuro. */
+.dby-credit {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  margin-inline: auto;
+  width: clamp(120px, 10vw, 150px);
+  color: var(--dby-dev);
+  opacity: 1;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dby-credit svg {
   display: block;
-  width: clamp(11.5rem, 20vw, 15.5rem);
-  opacity: 0.82;
-  transition: opacity var(--duration-micro) var(--ease-house), transform var(--duration-micro) var(--ease-house);
+  width: 100%;
+  height: auto;
+  overflow: visible;
 }
 
-.footer-signature a:hover,
-.footer-signature a:focus-visible { opacity: 1; transform: translateY(-0.125rem); }
-.footer-signature img { display: block; width: 100%; height: auto; }
+.dby-credit:hover {
+  transform: translateY(-2px);
+}
 
-/* Assinatura que se escreve: só fica escondida depois que o script a armou. */
-.signature.sig-armed:not(.is-written) {
-  clip-path: inset(0 100% 0 0);
+.dby-credit:focus-visible {
+  outline: 3px solid var(--dby-dev);
+  outline-offset: 3px;
 }
-.signature.is-written {
-  animation: sig-write 1.4s cubic-bezier(0.45, 0, 0.55, 1) backwards;
+
+.dby-credit--escuro {
+  --dby-dev: #f7efe7;
+  --dby-by: #f2b134;
 }
-@keyframes sig-write {
-  from { clip-path: inset(0 100% 0 0); }
-  to   { clip-path: inset(0 0 0 0); }
+
+/* As máscaras só se deslocam depois que o script arma a escrita. */
+@media (prefers-reduced-motion: no-preference) {
+  .dby-credit__revelacao {
+    transform-box: fill-box;
+  }
+
+  .dby-credit.is-armed:not(.is-written) .dby-credit__revelacao {
+    transform: translateX(-100%);
+  }
+
+  .dby-credit.is-written .dby-credit__revelacao {
+    animation: dby-escrita 1.4s cubic-bezier(0.45, 0, 0.55, 1) backwards;
+  }
+
+  .dby-credit.is-written .dby-credit__revelacao--by {
+    animation-duration: 0.6s;
+    animation-delay: 1.4s;
+  }
+
+  @keyframes dby-escrita {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+  }
 }
+
+/* Depois que a escrita termina, o logo fica sem máscara (opacidade total). */
+.dby-credit.is-done g[mask],
+.dby-credit:not(.is-armed) g[mask] {
+  mask: none;
+}
+
+/* Com movimento reduzido ou sem JavaScript, o logo aparece pronto, sem máscara. */
 @media (prefers-reduced-motion: reduce) {
-  .signature.sig-armed:not(.is-written) { clip-path: none; }
-  .signature.is-written { animation: none; }
+  .dby-credit g[mask] {
+    mask: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dby-credit {
+    transition: none;
+  }
+
+  .dby-credit:hover {
+    transform: none;
+  }
 }
 
 @media (max-width: 1180px) {
@@ -1252,7 +1307,6 @@ img {
 
 @media (min-width: 1024px) {
   .site-footer { padding-block-end: 1.25rem; }
-  .footer-signature { padding-block-end: 0; }
-  .footer-signature a { width: clamp(9.2rem, 16vw, 12.4rem); }
+  .footer-credit { padding-block-end: 0; }
   .footer-legal { padding-block-start: 0.75rem; }
 }
